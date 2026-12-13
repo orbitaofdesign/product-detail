@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1180">
+<title>시안 2 스케치북 HTML 세팅 참고용</title>
+<meta name="claude:search" content="아트머그 커미션 상세 페이지 시안 2를 스프링 스케치북 형식으로 옮긴 HTML 세팅 참고용 페이지. 보라색 표지의 UFO를 누르면 고양이가 나오고, 휠이나 위로 끌어올리기로 종이를 한 장씩 넘겨 소개와 협업 작가 안내를 본다. 공지는 확성기를 눌러 펼친다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kfonts/nexon-bazzi@0.3.0/index.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+/* ── 공통: 모든 위치·크기는 PSD(1180×809) 좌표 그대로, 정수 px ── */
+@font-face{font-family:WILDgag;src:url(assets/fonts/WILDgag.ttf) format('truetype');font-display:swap}
+/* [김씨]와일드각 Bold (김정대, 상업용·웹 사용 가능, 파일은 수정 없이 그대로 사용) */
+:root{color-scheme:light;--wild:WILDgag,Jua,sans-serif;--bazzi:'배찌체',Bazzi,sans-serif;
+  --lav:#c4b7f8;--violet:#a693f4;--pale:#f3e8ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+body{font-family:var(--bazzi);color:var(--violet);font-kerning:normal;font-feature-settings:'kern' 1}   /* 포토샵 자동 커닝(메트릭)과 같게 */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 효과 (포토샵 레이어 스타일을 SVG 필터로 옮김) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 내부 그림자: 오버레이 검정 100%, 거리 2, 135° (왼쪽 위 안쪽이 진해짐) -->
+    <filter id="emb" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="1.41" dy="1.41" result="o"/>
+      <feComposite in="SourceAlpha" in2="o" operator="out" result="band"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="2 0 0 0 -1 0 2 0 0 -1 0 0 2 0 -1 0 0 0 1 0" result="dk"/>
+      <feComposite in="dk" in2="band" operator="in" result="inner"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/></feMerge>
+    </filter>
+    <!-- 표지용: 위 + 드롭 섀도(오버레이 검정 50%, 거리 3, 135°) — 보라 바탕 위 결과색 #a793f5 -->
+    <filter id="embc" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="2.12" dy="2.12" result="d"/>
+      <feFlood flood-color="#a793f5"/><feComposite in2="d" operator="in" result="ds"/>
+      <feOffset in="SourceAlpha" dx="1.41" dy="1.41" result="o"/>
+      <feComposite in="SourceAlpha" in2="o" operator="out" result="band"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="2 0 0 0 -1 0 2 0 0 -1 0 0 2 0 -1 0 0 0 1 0" result="dk"/>
+      <feComposite in="dk" in2="band" operator="in" result="inner"/>
+      <feMerge><feMergeNode in="ds"/><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/></feMerge>
+    </filter>
+    <!-- 협업 제목·작가명: 내부 그림자 + 흰 획 2px + 그룹 그림자(#a693f4 25%, 아래 2px) -->
+    <filter id="embs" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="dil"/>
+      <feOffset in="dil" dy="2" result="g0"/><feFlood flood-color="#a693f4" flood-opacity=".25"/><feComposite in2="g0" operator="in" result="gs"/>
+      <feFlood flood-color="#fff"/><feComposite in2="dil" operator="in" result="st"/>
+      <feOffset in="SourceAlpha" dx="1.41" dy="1.41" result="o"/>
+      <feComposite in="SourceAlpha" in2="o" operator="out" result="band"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="2 0 0 0 -1 0 2 0 0 -1 0 0 2 0 -1 0 0 0 1 0" result="dk"/>
+      <feComposite in="dk" in2="band" operator="in" result="inner"/>
+      <feMerge><feMergeNode in="gs"/><feMergeNode in="st"/><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/></feMerge>
+    </filter>
+    <!-- 공지·설명 글: 흰 획 2px + 그룹 그림자 -->
+    <filter id="strk" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="dil"/>
+      <feOffset in="dil" dy="2" result="g0"/><feFlood flood-color="#a693f4" flood-opacity=".25"/><feComposite in2="g0" operator="in" result="gs"/>
+      <feFlood flood-color="#fff"/><feComposite in2="dil" operator="in" result="st"/>
+      <feMerge><feMergeNode in="gs"/><feMergeNode in="st"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ══════════ 스케치북 (1180×809) ══════════ -->
+<style>
+.book{position:relative;width:1180px;height:809px;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.book img{display:block;-webkit-user-drag:none}
+.abs{position:absolute}
+/* 페이지: 위쪽(스프링) 기준으로 위로 넘어감 */
+.page{position:absolute;inset:0;transform-origin:590px 58px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transform:perspective(2200px) rotateX(0deg);transition:transform .95s cubic-bezier(.45,.05,.3,1)}
+.page.cover{transform-origin:590px 37px}
+.page.flip{transform:perspective(2200px) rotateX(178deg)}
+.page.gone{visibility:hidden}
+.page.drag{transition:none}
+.rings{z-index:20;pointer-events:none}
+/* 글자 위치는 스크립트가 data-bl(기준선 y)에 맞춰 top을 계산 → 글꼴이 바뀌어도 PSD 기준선 유지 */
+.tx{position:absolute;margin:0;white-space:pre;font-weight:400}
+.ch{display:inline-block}
+</style>
+<main class="book" id="book" aria-label="스케치북: 휠을 내리거나 위로 끌어올려 넘기기">
+  <img class="abs" src="assets/back.png" style="left:25px;top:34px;width:1130px;height:750px" alt="">
+  <img class="abs" src="assets/stack.png" style="left:45px;top:54px;width:1090px;height:710px" alt="">
+
+<!-- ══════════ 3쪽: 협업 작가 안내 ══════════ -->
+<style>
+.p-collab .t-head{display:flex;align-items:baseline;gap:14px;filter:url(#embs)}
+.p-collab .t-head h2{margin:0;font:400 36px/40px var(--wild);color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(180deg,#c4b7f8 var(--g0,0px),#e2c7f7 var(--g1,40px))}   /* 칠 #c4b7f8 + 그라디언트 오버레이(#ffd7f6 → 투명, 아래에서 위로) 50% : 글자 위쪽은 보라, 아래쪽은 분홍빛 */
+.p-collab .t-head p{margin:0;font:400 18px/22px var(--bazzi);color:var(--violet);filter:url(#strk)}
+.spark2{left:98px;top:158px;width:29px;height:36px;filter:url(#embs)}
+.pt{position:absolute;left:0;top:0;width:1180px;height:162px;pointer-events:none}
+.pti{position:absolute;inset:0;transition:translate .35s cubic-bezier(.2,.8,.3,1)}
+.pt .box,.pt .tx,.pt .hit{pointer-events:auto}
+.pt .hit{position:absolute;left:100px;top:-8px;width:1010px;height:158px}   /* 작가 한 명 영역 전체가 마우스 감지 */
+.pt:hover .pti{translate:0 -8px}   /* 작가별로 위로 떠오름 */
+.pt .box{position:absolute;left:112px;top:0;width:142px;height:142px;background:#e1dbfb;outline:1px solid var(--violet);
+  display:grid;place-items:center;font:400 24px/1 var(--bazzi);color:var(--violet);transition:box-shadow .35s}
+.pt:hover .box{box-shadow:0 10px 0 -2px rgb(166 147 244/.25)}
+.pt .nm{display:flex;align-items:baseline;gap:20px}
+.pt .nm h3{margin:0;font:400 30px/34px var(--wild);color:var(--violet);filter:url(#embs)}
+.pt .nm a{font:400 18px/22px var(--bazzi);color:var(--violet);text-decoration:none;filter:url(#strk)}
+.pt .nm a:hover,.pt .nm a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.pt .ds{font:400 20px/34px var(--bazzi);color:var(--violet);filter:url(#strk)}
+</style>
+  <section class="page p-collab" id="pg2" aria-label="협업 작가 안내">
+    <img class="abs" src="assets/sheet.png" style="left:45px;top:54px;width:1090px;height:694px" alt="">
+    <img class="abs spark2 rv" style="--d:0" src="assets/sparkle2.png" alt="">
+    <div class="tx t-head rv" style="--d:0;left:133px" data-bl="186"><h2>협업 작가 안내</h2><p>( 협업 할인을 원하시는 경우 문의 단계에서 원하는 작가명을 기재해 주세요. )</p></div>
+    <!-- 작가 3명: 한 줄 높이 162px (PSD 이미지 칸 간격) -->
+    <div class="pt rv" style="--d:1;top:213px"><div class="pti"><i class="hit" aria-hidden="true"></i>
+      <div class="box">이미지 삽입</div>
+      <div class="tx nm" style="left:274px" data-bl="25"><h3>· Mitchu 작가</h3><a href="https://artmug.kr/index.php?channel=view&amp;uid=54899" target="_blank" rel="noopener noreferrer">작가 페이지 &gt;</a></div>
+      <p class="tx ds" style="left:280px" data-bl="69">와루도 데뷔 패키지를 신청한 뒤 Mitchu 작가에게 닐로툰 세팅을 맡길 경우
+디아 측에서 30,000원, Mitchu 작가 측에서 20,000원이 각각 할인됩니다.
+작업 파일은 Mitchu 작가에게 바로 연계합니다.</p>
+    </div></div>
+    <div class="pt rv" style="--d:2;top:375px"><div class="pti"><i class="hit" aria-hidden="true"></i>
+      <div class="box">이미지 삽입</div>
+      <div class="tx nm" style="left:274px" data-bl="41"><h3>· 냐로 작가</h3><a href="https://artmug.kr/index.php?channel=view&amp;uid=55391" target="_blank" rel="noopener noreferrer">작가 페이지 &gt;</a></div>
+      <p class="tx ds" style="left:280px" data-bl="85">냐로 작가에게 원화를 신청한 뒤 해당 원화로 디아에게 일러스트 기반 성형을 신청하면
+냐로 작가 측에서 20,000원이 할인됩니다.</p>
+    </div></div>
+    <div class="pt rv" style="--d:3;top:537px"><div class="pti"><i class="hit" aria-hidden="true"></i>
+      <div class="box">이미지 삽입</div>
+      <div class="tx nm" style="left:274px" data-bl="41"><h3>· WOOMA 작가</h3><a href="https://artmug.kr/index.php?channel=view&amp;uid=47269" target="_blank" rel="noopener noreferrer">작가 페이지 &gt;</a></div>
+      <p class="tx ds" style="left:280px" data-bl="85">WOOMA 작가에게 원화를 신청한 뒤 해당 원화로 디아에게 일러스트 기반 성형을 신청하면
+WOOMA 작가 측과 디아 측에서 각각 10,000원이 할인됩니다.</p>
+    </div></div>
+  </section>
+
+<!-- ══════════ 2쪽: 소개 ══════════ -->
+<style>
+.p-intro .lav{color:var(--lav);filter:url(#emb)}
+.t-dia{left:125px;font:400 24px/28px var(--wild)}
+.t-title{left:97px;font:400 100px/110px var(--wild)}
+.t-desc{left:98px;font:400 30px/50px var(--wild)}
+.pill{left:99px;top:635px;width:210px;height:52px;border-radius:26px;background:var(--lav);filter:url(#emb)}
+.t-vsf{left:121px;font:400 24px/28px var(--wild);color:#fff}
+.ilogo{left:665px;top:160px;width:415px;height:526px;filter:url(#emb);cursor:default}
+.spark{left:100px;top:165px;width:20px;height:24px;filter:url(#emb)}
+/* 마우스 올린 글자 하나만 통통 */
+.hop{animation:hop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes hop{0%{translate:0 0}40%{translate:0 -14px}100%{translate:0 0}}
+.ilogo.hop{animation:lhop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes lhop{0%{translate:0 0}40%{translate:0 -18px}100%{translate:0 0}}
+</style>
+  <section class="page p-intro" id="pg1" aria-label="소개">
+    <img class="abs" src="assets/sheet.png" style="left:45px;top:54px;width:1090px;height:694px" alt="">
+    <img class="abs ilogo rv pop" style="--d:0" src="assets/intro-logo.png" alt="디아 로고: UFO와 고양이">
+    <img class="abs spark rv" style="--d:1" src="assets/sparkle.png" alt="">
+    <p class="tx t-dia lav rv sp" style="--d:1" data-bl="184">디아 DIA</p>
+    <h1 class="tx t-title lav rv sp" style="--d:2" data-bl="334">3D 버추얼</h1>
+    <p class="tx t-title lav rv sp" style="--d:3" data-bl="444" aria-hidden="false">성형·페이셜</p>
+    <p class="tx t-desc lav rv sp" style="--d:4" data-bl="532">BOOTH 아바타의 성형, 페이셜,</p>
+    <p class="tx t-desc lav rv sp" style="--d:5" data-bl="582">헤어 및 의상 뚜따 작업을 합니다.</p>
+    <div class="abs pill rv" style="--d:6"></div>
+    <p class="tx t-vsf rv sp" style="--d:6" data-bl="669">VSF·Warudo</p>
+  </section>
+
+<!-- ══════════ 1쪽: 표지 ══════════ -->
+<style>
+.cover .t-click,.cover .t-flip{position:absolute;margin:0;white-space:pre;color:var(--pale);filter:url(#embc)}
+.t-click{font:400 36px/40px var(--bazzi);transition:opacity .35s}
+.t-flip{font:400 30px/34px var(--bazzi);opacity:0;transition:opacity .5s}
+.lg{position:absolute;left:370px;top:130px;width:445px;height:565px;pointer-events:none;animation:float 3.2s ease-in-out infinite}   /* 평소: 둥둥 */
+.pull{position:absolute;inset:0;transform-origin:222px 280px;transition:transform .8s cubic-bezier(.3,1.7,.45,1)}   /* 마우스: 잡아당김 → 놓으면 탄력 있게 복귀 */
+.pull.tug{transition:transform .2s ease-out}
+.pull>*{position:absolute;display:block}
+.lg .ufo{left:6px;top:9px;width:431px;height:305px;filter:url(#embc);transform:translateY(103px);pointer-events:auto;cursor:pointer;
+  transition:transform .9s cubic-bezier(.2,.8,.25,1)}
+.lg .light{left:7px;top:247px;width:428px;height:310px;opacity:0;clip-path:inset(0 0 100% 0)}
+/* 빛 외부 광선: PSD 그대로 #ffe4f9 · 선형 닷지 10% · 크기 10px (레이어 불투명도 50% 포함)
+   → 배경에 더해져야 해서 로고 묶음(.lg) 밖에 두고, 둥둥·잡아당김 움직임만 똑같이 따라가게 함 */
+.glow2{position:absolute;left:361px;top:362px;width:461px;height:340px;pointer-events:none;mix-blend-mode:plus-lighter;
+  opacity:0;clip-path:inset(0 0 100% 0);transform-origin:231px 48px;transition:transform .8s cubic-bezier(.3,1.7,.45,1);
+  animation:float 3.2s ease-in-out infinite}
+.glow2.tug{transition:transform .2s ease-out}
+.go .glow2{animation:float 3.2s ease-in-out infinite,beam .9s cubic-bezier(.2,.7,.3,1) 1.1s forwards}
+.go.closing .glow2{animation:float 3.2s ease-in-out infinite,beamout .6s ease-in .4s forwards}
+.lg .star{filter:url(#embc);opacity:0}
+.lg .s1{left:6px;top:27px;width:109px;height:136px}
+.lg .s2{left:295px;top:8px;width:115px;height:133px}
+.lg .s3{left:380px;top:109px;width:56px;height:72px}
+.lg .cat{left:153px;top:301px;width:173px;height:257px;opacity:0}
+.lg .cat img{position:absolute;display:block}
+/* 클릭 후: UFO가 위로 → 별 뿅뿅뿅 → 빛이 내려옴 → 고양이 등장 → 안내 글자 */
+.go .t-click{opacity:0}
+.go .ufo{transform:none}
+.go .star{animation:pop .55s cubic-bezier(.3,1.7,.5,1) forwards}
+.go .s1{animation-delay:.75s}.go .s2{animation-delay:.9s}.go .s3{animation-delay:1.05s}
+.go .light{animation:beam .9s cubic-bezier(.2,.7,.3,1) 1.1s forwards}
+.go .cat{animation:catin .9s cubic-bezier(.2,.8,.3,1) 1.75s forwards}
+.open .t-flip{opacity:1}
+.t-click .ch,.open .t-flip .ch{animation:bounce 2.6s ease-in-out infinite;animation-delay:calc(var(--i) * 100ms)}  /* 한 글자씩 통통 (두 안내 글자 같은 효과) */
+/* 다시 클릭: 고양이 들어감 → 빛 걷힘 → 별 사라짐 → UFO 제자리로 (처음 표지 상태) */
+.go.closing .cat{animation:catout .6s cubic-bezier(.5,0,.75,0) forwards}
+.go.closing .light{animation:beamout .6s ease-in .4s forwards}
+.go.closing .star{animation:unpop .35s ease-in forwards}
+.go.closing .s3{animation-delay:.8s}.go.closing .s2{animation-delay:.9s}.go.closing .s1{animation-delay:1s}
+.go.closing .ufo{transform:translateY(103px);transition-delay:1.1s}
+@keyframes catout{0%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-110px) scale(.4);filter:blur(3px) brightness(1.4)}}
+@keyframes beamout{0%{opacity:1;clip-path:inset(0 0 0 0)}80%{opacity:1}100%{opacity:0;clip-path:inset(0 0 100% 0)}}
+@keyframes unpop{0%{opacity:1;transform:none}100%{opacity:0;transform:scale(.2)}}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1}100%{opacity:1;transform:none}}
+/* 낙서: 행성·UFO·별똥별 등은 둥둥(각자 다른 속도·높이·기울기), 작은 동그라미는 반짝 */
+.dd{position:absolute;display:block;pointer-events:none}
+.dd.fl{animation:dfl var(--t) ease-in-out var(--dl) infinite}
+.dd.tw{animation:twk var(--t) ease-in-out var(--dl) infinite}
+@keyframes dfl{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 var(--a);rotate:var(--r)}}
+@keyframes twk{0%,100%{opacity:var(--lo);scale:.7}45%{opacity:1;scale:1.2}60%{opacity:1;scale:1}}
+@keyframes beam{0%{opacity:0;clip-path:inset(0 0 100% 0)}20%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes catin{0%{opacity:0;transform:translateY(-70px) scale(.55);filter:blur(4px) brightness(1.3)}100%{opacity:1;transform:none;filter:none}}
+@keyframes bounce{0%,36%,100%{translate:0 0}14%{translate:0 -10px}24%{translate:0 2px}}
+.open .pull>*{pointer-events:auto;cursor:pointer}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.ufo:focus-visible{outline:2px dashed var(--pale);outline-offset:6px}
+@media (prefers-reduced-motion:reduce){.go .star,.go .light,.go .cat{opacity:1;clip-path:none}}
+</style>
+  <section class="page cover" id="pg0" aria-label="표지">
+    <img class="abs" src="assets/cover.png" style="left:25px;top:34px;width:1130px;height:750px" alt="">
+    <!-- 표지 낙서: 하나씩 따로 움직임 (시간·높이·기울기를 제각각 줘서 불규칙하게) -->
+    <div class="doodles" aria-hidden="true">
+      <img class="dd fl" src="assets/doodle/f1.png" style="left:83px;top:141px;width:168px;height:135px;--t:3.98s;--dl:-0.75s;--a:-11px;--r:-3.6deg" alt="">
+      <img class="dd fl" src="assets/doodle/f2.png" style="left:953px;top:197px;width:103px;height:116px;--t:5.17s;--dl:-0.47s;--a:-10px;--r:-3.5deg" alt="">
+      <img class="dd fl" src="assets/doodle/f3.png" style="left:294px;top:324px;width:61px;height:143px;--t:4.42s;--dl:-0.19s;--a:-9px;--r:-0.7deg" alt="">
+      <img class="dd fl" src="assets/doodle/f4.png" style="left:166px;top:350px;width:50px;height:156px;--t:3.78s;--dl:-2.76s;--a:-6px;--r:2.6deg" alt="">
+      <img class="dd fl" src="assets/doodle/f5.png" style="left:836px;top:357px;width:104px;height:116px;--t:3.5s;--dl:-1.12s;--a:-11px;--r:0.7deg" alt="">
+      <img class="dd fl" src="assets/doodle/f6.png" style="left:876px;top:552px;width:118px;height:117px;--t:3.35s;--dl:-2.93s;--a:-6px;--r:3.8deg" alt="">
+      <img class="dd fl" src="assets/doodle/f7.png" style="left:84px;top:597px;width:171px;height:153px;--t:3.31s;--dl:-4.29s;--a:-8px;--r:-0.6deg" alt="">
+      <img class="dd tw" src="assets/doodle/d1.png" style="left:1001px;top:122px;width:11px;height:10px;--t:2.59s;--dl:-2.28s;--lo:0.42" alt="">
+      <img class="dd tw" src="assets/doodle/d2.png" style="left:984px;top:164px;width:10px;height:10px;--t:2.9s;--dl:-0.41s;--lo:0.42" alt="">
+      <img class="dd tw" src="assets/doodle/d3.png" style="left:317px;top:186px;width:15px;height:15px;--t:1.81s;--dl:-0.39s;--lo:0.46" alt="">
+      <img class="dd tw" src="assets/doodle/d4.png" style="left:333px;top:213px;width:11px;height:11px;--t:2.64s;--dl:-2.48s;--lo:0.4" alt="">
+      <img class="dd tw" src="assets/doodle/d5.png" style="left:844px;top:223px;width:11px;height:11px;--t:2.57s;--dl:-3.11s;--lo:0.39" alt="">
+      <img class="dd tw" src="assets/doodle/d6.png" style="left:865px;top:225px;width:15px;height:15px;--t:3.43s;--dl:-1.45s;--lo:0.32" alt="">
+      <img class="dd tw" src="assets/doodle/d7.png" style="left:1092px;top:250px;width:14px;height:14px;--t:1.8s;--dl:-3.12s;--lo:0.27" alt="">
+      <img class="dd tw" src="assets/doodle/d8.png" style="left:1088px;top:280px;width:11px;height:10px;--t:2.06s;--dl:-1.98s;--lo:0.35" alt="">
+      <img class="dd tw" src="assets/doodle/d9.png" style="left:81px;top:281px;width:10px;height:10px;--t:2.39s;--dl:-2.44s;--lo:0.27" alt="">
+      <img class="dd tw" src="assets/doodle/d10.png" style="left:94px;top:322px;width:14px;height:15px;--t:2.53s;--dl:-0.66s;--lo:0.35" alt="">
+      <img class="dd tw" src="assets/doodle/d11.png" style="left:1101px;top:388px;width:14px;height:15px;--t:3.45s;--dl:-1.69s;--lo:0.54" alt="">
+      <img class="dd tw" src="assets/doodle/d12.png" style="left:1052px;top:401px;width:11px;height:10px;--t:1.57s;--dl:-2.23s;--lo:0.49" alt="">
+      <img class="dd tw" src="assets/doodle/d13.png" style="left:114px;top:425px;width:10px;height:10px;--t:3.2s;--dl:-1.36s;--lo:0.36" alt="">
+      <img class="dd tw" src="assets/doodle/d14.png" style="left:1081px;top:461px;width:10px;height:10px;--t:2.49s;--dl:-3.19s;--lo:0.27" alt="">
+      <img class="dd tw" src="assets/doodle/d15.png" style="left:1069px;top:475px;width:10px;height:10px;--t:1.61s;--dl:-1.08s;--lo:0.46" alt="">
+      <img class="dd tw" src="assets/doodle/d16.png" style="left:979px;top:484px;width:15px;height:15px;--t:1.54s;--dl:-2.92s;--lo:0.34" alt="">
+      <img class="dd tw" src="assets/doodle/d17.png" style="left:1085px;top:514px;width:10px;height:10px;--t:2.67s;--dl:-2.72s;--lo:0.38" alt="">
+      <img class="dd tw" src="assets/doodle/d18.png" style="left:405px;top:528px;width:15px;height:15px;--t:2.98s;--dl:-3.55s;--lo:0.35" alt="">
+      <img class="dd tw" src="assets/doodle/d19.png" style="left:388px;top:549px;width:11px;height:10px;--t:3.47s;--dl:-1.42s;--lo:0.43" alt="">
+      <img class="dd tw" src="assets/doodle/d20.png" style="left:76px;top:538px;width:15px;height:15px;--t:2.49s;--dl:-0.87s;--lo:0.34" alt="">
+      <img class="dd tw" src="assets/doodle/d21.png" style="left:106px;top:551px;width:10px;height:11px;--t:3.02s;--dl:-1.59s;--lo:0.53" alt="">
+      <img class="dd tw" src="assets/doodle/d22.png" style="left:398px;top:579px;width:10px;height:10px;--t:2.49s;--dl:-0.67s;--lo:0.37" alt="">
+      <img class="dd tw" src="assets/doodle/d23.png" style="left:1091px;top:598px;width:15px;height:15px;--t:2.01s;--dl:-0.55s;--lo:0.38" alt="">
+      <img class="dd tw" src="assets/doodle/d24.png" style="left:1099px;top:626px;width:10px;height:11px;--t:2.61s;--dl:-2.83s;--lo:0.55" alt="">
+      <img class="dd tw" src="assets/doodle/d25.png" style="left:1082px;top:686px;width:10px;height:10px;--t:2.9s;--dl:-1.52s;--lo:0.32" alt="">
+      <img class="dd tw" src="assets/doodle/d26.png" style="left:1044px;top:725px;width:15px;height:14px;--t:1.58s;--dl:-0.61s;--lo:0.45" alt="">
+      <img class="dd tw" src="assets/doodle/d27.png" style="left:1070px;top:732px;width:11px;height:10px;--t:1.43s;--dl:-3.32s;--lo:0.3" alt="">
+      <img class="dd tw" src="assets/doodle/d28.png" style="left:378px;top:730px;width:11px;height:10px;--t:2.02s;--dl:-0.58s;--lo:0.41" alt="">
+      <img class="dd tw" src="assets/doodle/d29.png" style="left:403px;top:740px;width:15px;height:15px;--t:2.74s;--dl:-1.27s;--lo:0.29" alt="">
+      <img class="dd tw" src="assets/doodle/d30.png" style="left:190px;top:740px;width:10px;height:10px;--t:3.29s;--dl:-3.8s;--lo:0.45" alt="">
+      <img class="dd tw" src="assets/doodle/d31.png" style="left:310px;top:747px;width:11px;height:10px;--t:3.03s;--dl:-1.83s;--lo:0.51" alt="">
+    </div>
+    <div class="lg" id="logo"><div class="pull" id="pull">
+      <!-- 쌓는 순서는 PSD와 같게: 별 < UFO < 빛 < 고양이 -->
+      <img class="star s1" src="assets/star1.png" alt="">
+      <img class="star s2" src="assets/star2.png" alt="">
+      <img class="star s3" src="assets/star3.png" alt="">
+      <img class="ufo" id="ufo" src="assets/ufo.png" alt="UFO (누를 때마다 고양이가 나오고 들어가요)" role="button" tabindex="0">
+      <img class="light" src="assets/light.png" alt="">
+      <div class="cat"><img src="assets/cat.png" style="left:0;top:0;width:173px;height:257px;filter:url(#embc)" alt="고양이"><img src="assets/eyes.png" style="left:24px;top:74px;width:82px;height:24px" alt=""></div>
+    </div></div>
+    <img class="glow2" id="glow2" src="assets/light-glow.png" alt="">
+    <p class="t-click sp" data-bl="604" data-cx="591">UFO를 클릭해 보세요!</p>
+    <p class="t-flip sp" data-bl="736" data-cx="590">위로 올려 페이지를 넘겨보세요!</p>
+  </section>
+
+<!-- ══════════ 공지 & 이벤트 (소개 쪽부터 보임, 확성기를 누르면 펼쳐짐) ══════════ -->
+<style>
+.notice{position:absolute;left:0;top:0;z-index:15;opacity:0;pointer-events:none;transition:opacity .4s}
+.notice.on{opacity:1;pointer-events:auto}
+.mega{position:absolute;left:94px;top:112px;width:35px;height:36px;padding:0;border:0;background:none;cursor:pointer;
+  filter:drop-shadow(0 2px 0 rgb(166 147 244/.25))}
+.mega img{display:block;width:35px;height:36px}
+.mega:hover>img,.mega:hover>.badge{animation:hop .5s cubic-bezier(.3,1.8,.5,1)}   /* 확성기와 알림 표시가 함께 통통 */
+.mega:focus-visible{outline:2px dashed var(--violet);outline-offset:2px}
+.badge{position:absolute;left:25px;top:2px;width:8px;height:8px;border-radius:50%;background:#787878}   /* 공지 없을 때 #787878 */
+.badge.new{background:#ff6666}                                                                         /* 새 공지 있을 때 #ff6666 */
+.ntext{left:136px;font:400 18px/22px var(--bazzi);color:var(--violet);filter:url(#strk);
+  clip-path:inset(-6px 100% -6px -6px);translate:-12px 0;transition:clip-path .6s cubic-bezier(.3,.7,.2,1),translate .6s cubic-bezier(.3,.7,.2,1)}
+.notice.open .ntext{clip-path:inset(-6px -6px -6px -6px);translate:0 0}
+</style>
+  <div class="notice" id="notice" data-notice-id="2026-12-schedule">
+    <button class="mega" id="mega" type="button" aria-expanded="false" aria-controls="ntext" aria-label="공지 보기"><img src="assets/megaphone.png" alt=""><i class="badge" id="badge"></i></button>
+    <p class="tx ntext" id="ntext" data-bl="134">※ 작업 일정 안내 ※ 예약은 결제순으로 확정됩니다. 가능한 시작일은 문의로 확인해 주세요.</p>
+  </div>
+
+  <img class="abs rings" src="assets/rings.png" style="left:75px;top:25px;width:1030px;height:68px" alt="">
+</main>
+
+<!-- 페이지 등장: 위에서 아래 차례로 -->
+<style>
+.rv{opacity:0;translate:0 -14px;transition:opacity .5s ease,translate .5s cubic-bezier(.2,.8,.3,1)}
+.page.in .rv{opacity:1;translate:0 0;transition-delay:calc(var(--d) * 140ms + 250ms)}
+.rv.pop{translate:none;scale:.3;transition:opacity .4s ease,scale .55s cubic-bezier(.3,1.7,.5,1)}   /* 로고는 뿅 */
+.page.in .rv.pop{scale:1}
+</style>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const pull=document.querySelector('#pull'),glow2=document.querySelector('#glow2'),book=$('#book'),pages=[$('#pg0'),$('#pg1'),$('#pg2')],cover=pages[0],logo=$('#logo'),notice=$('#notice');
+
+/* 글자를 한 글자씩 span으로 (튀어오르기용) */
+for(const el of $$('.sp')){
+  const t=el.textContent;el.setAttribute('aria-label',t);let i=0;
+  el.innerHTML=[...t].map(c=>c===' '?' ':`<span class="ch" aria-hidden="true" style="--i:${i++}">${c.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]))}</span>`).join('');
+}
+/* 기준선 맞추기: data-bl(PSD 기준선 y) − 실제 글꼴의 기준선 위치 = top */
+let placeText=function(){
+  for(const el of $$('[data-bl]')){
+    const pr=document.createElement('i');pr.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.prepend(pr);const off=pr.offsetTop;pr.remove();
+    el.style.top=Math.round(+el.dataset.bl-off)+'px';
+    if(el.dataset.cx)el.style.left=Math.round(+el.dataset.cx-el.offsetWidth/2)+'px';
+  }
+}
+/* 협업 제목 그라디언트를 PSD 글자 범위(y 159~191)에 맞춤 */
+const _pt=placeText;placeText=function(){_pt();const h=$('.p-collab .t-head h2');if(!h)return;
+  const t=parseFloat(h.parentElement.style.top)+h.offsetTop;   // 등장 애니메이션 중 이동량과 무관하게 계산
+  h.style.setProperty('--g0',Math.round(159-t)+'px');h.style.setProperty('--g1',Math.round(191-t)+'px')};
+placeText();(document.fonts?document.fonts.ready:Promise.resolve()).then(placeText);
+document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',placeText);
+
+/* ── 표지: UFO 클릭 → 고양이 등장 ── */
+/* UFO를 누를 때마다: 고양이 나옴 ↔ 들어감 (움직이는 중에 누르면 끝난 뒤 바로 이어서 반응) */
+let opened=false,moving=false,queued=false;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function done(){moving=false;if(queued){queued=false;toggleCover()}}
+function toggleCover(){
+  if(moving){queued=!queued;return}
+  moving=true;
+  if(!cover.classList.contains('go')){                       // 나오기
+    cover.classList.add('go');
+    const fin=()=>{cover.classList.add('open');opened=true;done()};
+    if(reduce)fin();else $('.cat',logo).addEventListener('animationend',fin,{once:true});
+  }else{                                                     // 들어가기
+    cover.classList.remove('open');opened=false;cover.classList.add('closing');
+    const fin=()=>{cover.classList.remove('go','closing');done()};
+    if(reduce)fin();else setTimeout(fin,2050);
+  }
+}
+pull.addEventListener('click',e=>{if(dragged||e.target.classList.contains('glow'))return;toggleCover()});   // UFO(나온 뒤엔 별·빛·고양이 포함) 누를 때마다
+$('#ufo').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCover()}});
+/* 마우스: 로고가 커서 쪽으로 살짝 끌려오며 늘어남, 떼면 탄력 있게 제자리 */
+logo.addEventListener('pointermove',e=>{
+  const r=logo.getBoundingClientRect(),dx=e.clientX-(r.left+222),dy=e.clientY-(r.top+280);
+  const d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260),tx=dx/d*14*k,ty=dy/d*14*k,a=Math.atan2(dy,dx)*180/Math.PI,s=1+.045*k;
+  pull.classList.add('tug');glow2.classList.add('tug');
+  glow2.style.transform=pull.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) rotate(${a.toFixed(1)}deg) scale(${s.toFixed(3)},${(2-s).toFixed(3)}) rotate(${(-a).toFixed(1)}deg)`;
+});
+logo.addEventListener('pointerleave',()=>{pull.classList.remove('tug');glow2.classList.remove('tug');pull.style.transform=glow2.style.transform=''});
+
+/* ── 소개: 마우스 올린 글자·로고만 통통 ── */
+function hop(el){if(el.classList.contains('hop'))return;el.classList.add('hop');el.addEventListener('animationend',()=>el.classList.remove('hop'),{once:true})}
+for(const c of $$('.p-intro .ch'))c.addEventListener('pointerenter',()=>hop(c));
+$('.ilogo').addEventListener('pointerenter',e=>hop(e.currentTarget));
+
+/* ── 공지: 확성기 누르면 펼침 / 알림 표시는 새 공지를 아직 안 봤을 때만 빨강 ── */
+const KEY='dia-notice-read',nid=notice.dataset.noticeId,badge=$('#badge');
+let read='';try{read=localStorage.getItem(KEY)||''}catch(e){}
+badge.classList.toggle('new',read!==nid);
+$('#mega').addEventListener('click',e=>{
+  if(dragged)return;
+  const on=notice.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',on);
+  if(on){badge.classList.remove('new');try{localStorage.setItem(KEY,nid)}catch(e){}}
+});
+
+/* ── 페이지 넘김: 휠 / 위로 끌어올리기 / 방향키. 스케치북 안에서만 (바깥 페이지는 스크롤되지 않음) ── */
+let cur=0,busy=false;
+function show(i,replay){
+  const p=pages[i];if(replay){p.classList.remove('in');void p.offsetWidth}p.classList.add('in');
+  notice.classList.toggle('on',i>0);
+}
+function go(n){
+  if(busy||n===cur||n<0||n>=pages.length)return;
+  busy=true;notice.classList.remove('on');
+  const fwd=n>cur,p=fwd?pages[cur]:pages[n];
+  p.classList.remove('gone','drag');void p.offsetWidth;
+  p.classList.toggle('flip',fwd);p.style.transform='';
+  p.addEventListener('transitionend',function te(e){
+    if(e.target!==p||e.propertyName!=='transform')return;p.removeEventListener('transitionend',te);
+    if(fwd)p.classList.add('gone');
+    if(!fwd)pages[cur].classList.remove('in');
+    cur=n;busy=false;show(cur,fwd);
+  });
+}
+let acc=0,accT=0;
+book.addEventListener('wheel',e=>{
+  e.preventDefault();if(busy)return;
+  acc+=e.deltaY;clearTimeout(accT);accT=setTimeout(()=>acc=0,180);
+  if(acc>40){acc=0;go(cur+1)}else if(acc<-40){acc=0;go(cur-1)}
+},{passive:false});
+/* 끌어올리기: 끄는 동안 종이가 따라 들림 */
+let sy=null,dragged=false,dy=0;
+book.addEventListener('pointerdown',e=>{if(busy||e.button>0)return;sy=e.clientY;dy=0;dragged=false});
+addEventListener('pointermove',e=>{
+  if(sy===null)return;dy=e.clientY-sy;
+  if(Math.abs(dy)>8)dragged=true;
+  const p=pages[cur];
+  if(dy<0&&cur<pages.length-1){p.classList.add('drag');p.style.transform=`perspective(2200px) rotateX(${Math.min(70,-dy*.35)}deg)`}
+});
+addEventListener('pointerup',()=>{
+  if(sy===null)return;const p=pages[cur];sy=null;
+  if(dy<-70)go(cur+1);else if(dy>70)go(cur-1);
+  if(!busy){p.classList.remove('drag');p.style.transform=''}
+  setTimeout(()=>dragged=false,0);
+});
+addEventListener('keydown',e=>{
+  if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+  if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+});
+}
+</script>
+</body>
+</html>
